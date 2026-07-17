@@ -1,0 +1,27 @@
+[project]
+name = "sticks3-funasr-backend"
+version = "0.1.0"
+description = "FunASR and Spark voice chat backend for M5Stack StickS3"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "funasr>=1.2,<2",
+    "modelscope>=1.20,<2",
+    "soundfile>=0.12,<1",
+    "torch>=2.2",
+    "torchaudio>=2.2",
+    "uvicorn[standard]>=0.30,<1",
+    "websockets>=13,<17",
+]
+
+[dependency-groups]
+dev = []
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

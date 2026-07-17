@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moku StickS3 Simulator</title>
+    <link rel="stylesheet" href="simulator.css">
+    <script src="simulator.js" defer></script>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="preview" aria-label="StickS3 screen preview">
+        <div class="device">
+          <canvas id="screen" width="135" height="240"></canvas>
+          <button id="device-button" class="device-button" type="button"
+                  aria-label="模拟 KEY1"></button>
+        </div>
+        <p class="actual-size">画布实际分辨率：135 × 240</p>
+      </section>
+
+      <section class="controls">
+        <header>
+          <p class="eyebrow">MOKU DESKTOP SIMULATOR</p>
+          <h1>动画状态仿真</h1>
+          <p class="intro">点击状态，或直接在键盘上打字。按住空格/蓝色键模拟倾听。</p>
+        </header>
+
+        <dl class="telemetry">
+          <div><dt>状态</dt><dd id="state-name">LOADING</dd></div>
+          <div><dt>帧</dt><dd id="frame-number">-</dd></div>
+          <div><dt>速度</dt><dd id="fps">-</dd></div>
+          <div><dt>模式</dt><dd id="play-mode">-</dd></div>
+        </dl>
+
+        <div id="state-buttons" class="state-buttons"></div>
+
+        <label class="demo-toggle">
+          <input id="auto-demo" type="checkbox">
+          每 2.5 秒自动切换状态
+        </label>
+
+        <div class="shortcuts">
+          <strong>快捷操作</strong>
+          <span><kbd>任意字母</kbd> WORKING</span>
+          <span><kbd>按住空格</kbd> LISTENING</span>
+          <span><kbd>1–9</kbd> 选择状态</span>
+        </div>
+
+        <p id="error" class="error" role="alert"></p>
+      </section>
+    </main>
+  </body>
+</html>
